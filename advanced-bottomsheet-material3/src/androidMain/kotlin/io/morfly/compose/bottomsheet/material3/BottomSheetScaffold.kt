@@ -285,7 +285,7 @@ internal fun <T : Any> StandardBottomSheet(
     val scope = rememberCoroutineScope()
     val orientation = Orientation.Vertical
 
-    DisposableEffect(state) {
+    DisposableEffect(state, calculateAnchors) {
         val onRefreshValues = fun(sheetFullHeight: Int, targetValue: T, animate: Boolean) {
             val newAnchors = calculateAnchors(sheetFullHeight)
             if (animate) {
